@@ -3,6 +3,26 @@
 (function () {
   var engine = null;
   var currentLocale = null;
+  var APP_VERSION = '1.0.0';
+
+  function checkForUpdate() {
+    try {
+      fetch('/version.json')
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (data && data.version && data.version !== APP_VERSION) {
+            $('updateBanner').style.display = 'flex';
+            $('updateBannerText').textContent =
+              'Update available (v' + APP_VERSION + ' → v' + data.version + '). Reload to update.';
+            var reloadBtn = $('updateReloadBtn');
+            reloadBtn.onclick = function () { location.reload(); };
+          }
+        })
+        .catch(function () {});
+    } catch (e) {
+      // fetch/version.json unavailable (e.g., file://) — ignore
+    }
+  }
 
   function $(id) { return document.getElementById(id); }
 
@@ -75,6 +95,7 @@
     updateStrings();
     refreshDisplay();
     bindButtons();
+    checkForUpdate();
 
     langSelect.addEventListener('change', function () {
       currentLocale = LANGS[this.value];

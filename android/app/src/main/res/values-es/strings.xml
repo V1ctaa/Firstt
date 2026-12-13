@@ -18,4 +18,8 @@
     <string name="label_hi">हिन्दी</string>
     <string name="label_ar">العربية</string>
     <string name="error_divide_by_zero">No se puede dividir por cero</string>
+    <string name="update_available">Actualización disponible</string>
+    <string name="update_available_msg">Hay una nueva versión (v %1$s). ¿Actualizar ahora?</string>
+    <string name="update">Actualizar</string>
+    <string name="later">Después</string>
 </resources>

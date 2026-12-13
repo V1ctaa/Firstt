@@ -1,10 +1,24 @@
 package com.globalcalc;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 
 public class MainActivity extends Activity {
   private CalcEngine engine;
@@ -37,6 +51,93 @@ public class MainActivity extends Activity {
     bindCurrencyButtons();
     updateLanguageButtonLabels();
     updateViews();
+    checkForUpdate();
+  }
+
+  private static final String UPDATE_CHECK_URL =
+      "https://cdn.jsdelivr.net/gh/V1ctaa/Firstt@v1.0/updates.json";
+
+  private void checkForUpdate() {
+    new Thread(new Runnable() {
+      @Override
+      public void run() {
+        try {
+          URL url = new URL(UPDATE_CHECK_URL);
+          HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+          conn.setConnectTimeout(8000);
+          conn.setReadTimeout(8000);
+          conn.setInstanceFollowRedirects(true);
+          InputStream in = conn.getInputStream();
+          JSONObject obj = new JSONObject(readStream(in));
+          int remoteCode = obj.getInt("versionCode");
+          int localCode = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+          if (remoteCode > localCode) {
+            final String version = obj.getString("version");
+            final String apkUrl = obj.getString("apkUrl");
+            runOnUiThread(new Runnable() {
+              @Override
+              public void run() {
+                new AlertDialog.Builder(MainActivity.this)
+                    .setTitle(getString(R.string.update_available))
+                    .setMessage(getString(R.string.update_available_msg, version))
+                    .setPositiveButton(R.string.update, new DialogInterface.OnClickListener() {
+                      @Override
+                      public void onClick(DialogInterface dialog, int which) {
+                        downloadAndInstall(apkUrl);
+                      }
+                    })
+                    .setNegativeButton(getString(R.string.later), null)
+                    .show();
+              }
+            });
+          }
+        } catch (Exception e) {
+          // update check failed — ignore
+        }
+      }
+    }).start();
+  }
+
+  private static String readStream(InputStream in) throws Exception {
+    ByteArrayOutputStream out = new ByteArrayOutputStream();
+    int b;
+    while ((b = in.read()) != -1) {
+      out.write(b);
+    }
+    return out.toString("UTF-8");
+  }
+
+  private void downloadAndInstall(final String apkUrl) {
+    new Thread(new Runnable() {
+      @Override
+      public void run() {
+        try {
+          URL url = new URL(apkUrl);
+          HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+          conn.setConnectTimeout(15000);
+          conn.setReadTimeout(15000);
+          File apkFile = new File(getCacheDir(), "update.apk");
+          try (OutputStream os = new FileOutputStream(apkFile)) {
+            InputStream in = conn.getInputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) != -1) {
+              os.write(buf, 0, n);
+            }
+          }
+          runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+              Intent intent = new Intent(Intent.ACTION_VIEW);
+              intent.setDataAndType(Uri.fromFile(apkFile), "application/vnd.android.package-archive");
+              startActivity(intent);
+            }
+          });
+        } catch (Exception e) {
+          // download failed — ignore
+        }
+      }
+    }).start();
   }
 
   private void bindSimple(final int id, final String action) {

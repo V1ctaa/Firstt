@@ -18,4 +18,8 @@
     <string name="label_hi">हिन्दी</string>
     <string name="label_ar">العربية</string>
     <string name="error_divide_by_zero">لا يمكن القسمة على صفر</string>
+    <string name="update_available">تحديث متاح</string>
+    <string name="update_available_msg">هناك إصدار جديد (v %1$s) متاح. تحديث الآن؟</string>
+    <string name="update">تحديث</string>
+    <string name="later">لاحقًا</string>
 </resources>
