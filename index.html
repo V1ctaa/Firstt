@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlobalCalc — International Calculator</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --accent2:#818cf8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background:var(--bg); color:var(--text); }
+  header { padding: 20px 5%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  header h1 { margin:0; font-size:26px; }
+  nav a { color:var(--muted); margin-left:18px; text-decoration:none; }
+  nav a:hover { color:var(--text); }
+  main { max-width:1000px; margin:0 auto; padding:40px 5%; }
+  .hero { text-align:center; padding:60px 20px 40px; }
+  .hero h2 { font-size:52px; margin:0 0 12px; background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero p { font-size:20px; color:var(--muted); max-width:640px; margin:0 auto 28px; }
+  .cta { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:14px 28px; border-radius:10px; text-decoration:none; font-weight:600; font-size:16px; }
+  .btn.primary { background:var(--accent); color:#0f172a; }
+  .btn.secondary { background:transparent; color:var(--text); border:1px solid var(--muted); }
+  section { margin-top:60px; }
+  section h3 { font-size:28px; margin:0 0 20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+  .card { background:var(--card); border-radius:14px; padding:24px; }
+  .card .icon { font-size:32px; }
+  .card h4 { margin:12px 0 8px; font-size:18px; }
+  .card p { margin:0; color:var(--muted); line-height:1.5; }
+  .downloads { display:flex; gap:14px; flex-wrap:wrap; }
+  .dl { background:var(--card); border:1px solid #334155; border-radius:12px; padding:18px 22px; text-decoration:none; color:var(--text); min-width:180px; text-align:center; }
+  .dl:hover { border-color:var(--accent); }
+  .dl .name { font-weight:700; display:block; margin-bottom:6px; }
+  .dl .size { color:var(--muted); font-size:13px; }
+  footer { text-align:center; padding:30px 5%; color:var(--muted); }
+  code { background:#0b1120; padding:2px 6px; border-radius:6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>GlobalCalc</h1>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#downloads">Downloads</a>
+    <a href="#run">Run</a>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <h2>The International Calculator</h2>
+    <p>Multi-language, multi-currency calculator that runs in your browser, as an Android app, and as desktop executables for Linux, Windows and macOS.</p>
+    <div class="cta">
+      <a class="btn primary" href="web/index.html">Open the Web Calculator</a>
+      <a class="btn secondary" href="dist/app-debug.apk">Get the Android APK</a>
+    </div>
+  </div>
+
+  <section id="features">
+    <h3>Why GlobalCalc?</h3>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🌐</div>
+        <h4>6 languages</h4>
+        <p>English, Español, Français, Deutsch, हिन्दी and العربية — UI labels and number formatting follow the selected language.</p>
+      </div>
+      <div class="card">
+        <div class="icon">💱</div>
+        <h4>Currency support</h4>
+        <p>Display results in USD, EUR, GBP, INR, JPY or BRL by choosing the currency symbol.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🖥️</div>
+        <h4>Web, Android and desktop</h4>
+        <p>Use it in the browser, install the Android APK, or download Linux/Windows/macOS executables.</p>
+      </div>
+      <div class="card">
+        <div class="icon">⚙️</div>
+        <h4>Full calculator</h4>
+        <p>Addition, subtraction, multiplication, division, percent, sign toggle, backspace and clear.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="downloads">
+    <h3>Downloads</h3>
+    <div class="downloads">
+      <a class="dl" href="dist/app-debug.apk">
+        <span class="name">Android APK</span>
+        <span class="size">app-debug.apk</span>
+      </a>
+      <a class="dl" href="dist/globalcalc">
+        <span class="name">Linux binary</span>
+        <span class="size">globalcalc</span>
+      </a>
+      <a class="dl" href="dist/globalcalc.exe">
+        <span class="name">Windows .exe</span>
+        <span class="size">globalcalc.exe</span>
+      </a>
+      <a class="dl" href="dist/globalcalc-darwin">
+        <span class="name">macOS binary</span>
+        <span class="size">globalcalc-darwin</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="run">
+    <h3>Run it</h3>
+    <p>Serve the project with the included Node static server:</p>
+    <pre><code>node web/server.js</code></pre>
+    <p>Then open <code>http://localhost:8080/</code> (marketing site) or <code>http://localhost:8080/web/index.html</code> (the web calculator).</p>
+    <p>Desktop CLI example:</p>
+    <pre><code>./dist/globalcalc "2+3*4" --lang=de</code></pre>
+  </section>
+</main>
+<footer>
+  <p>GlobalCalc — international calculator. Source on GitHub: <a href="https://github.com/V1ctaa/Firstt" style="color:var(--accent);">V1ctaa/Firstt</a></p>
+</footer>
+</body>
+</html>

@@ -3,7 +3,7 @@ var http = require('http');
 var fs = require('fs');
 var path = require('path');
 
-var ROOT = __dirname;
+var ROOT = path.join(__dirname, '..');
 
 var MIME = {
   '.html': 'text/html; charset=utf-8',

@@ -56,13 +56,16 @@ This produces in `dist/`:
 - `globalcalc.exe` — Windows executable (real PE file)
 - `globalcalc-darwin` — macOS executable
 
-## Web app
+## Web app and marketing site
 
-Open `web/index.html` directly in a browser, or serve it:
+A marketing landing page is served at the site root (`index.html`). The web calculator is at `web/index.html`, and build artifacts are under `dist/`.
+
+Open `web/index.html` directly in a browser, or serve the whole project with the included Node static server:
 
 ```bash
 node web/server.js
-# then open http://localhost:8080/
+# then open http://localhost:8080/ (marketing site)
+# or http://localhost:8080/web/index.html (the web calculator)
 ```
 
 Use the language selector to switch between English, Español, Français, Deutsch, हिन्दी and العربية; the decimal separator and number formatting follow the selected language. The currency selector changes the symbol shown before the result.
