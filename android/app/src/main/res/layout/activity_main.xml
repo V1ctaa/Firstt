@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/sdk/17.0"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <Button android:id="@+id/langBtnEn" style="?android:attr/buttonStyleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="English" />
+        <Button android:id="@+id/langBtnEs" style="?android:attr/buttonStyleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Español" />
+        <Button android:id="@+id/langBtnFr" style="?android:attr/buttonStyleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Français" />
+        <Button android:id="@+id/langBtnDe" style="?android:attr/buttonStyleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Deutsch" />
+        <Button android:id="@+id/langBtnHi" style="?android:attr/buttonStyleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="हिन्दी" />
+        <Button android:id="@+id/langBtnAr" style="?android:attr/buttonStyleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="العربية" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <Button android:id="@+id/curBtnUSD" style="?android:attr/buttonStyleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="$" />
+        <Button android:id="@+id/curBtnEUR" style="?android:attr/buttonStyleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="€" />
+        <Button android:id="@+id/curBtnGBP" style="?android:attr/buttonStyleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="£" />
+        <Button android:id="@+id/curBtnINR" style="?android:attr/buttonStyleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹" />
+        <Button android:id="@+id/curBtnJPY" style="?android:attr/buttonStyleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="¥" />
+        <Button android:id="@+id/curBtnBRL" style="?android:attr/buttonStyleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="R$" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/displayCaption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="8dp"
+        android:paddingBottom="4dp"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/expressionText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="8dp"
+        android:textSize="18sp"
+        android:gravity="end" />
+
+    <TextView
+        android:id="@+id/displayText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="4dp"
+        android:textSize="36sp"
+        android:gravity="end" />
+
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:columnCount="4">
+
+        <Button android:id="@+id/btnClear" android:layout_width="match_parent" android:layout_height="60dp" android:text="AC" />
+        <Button android:id="@+id/btnBackspace" android:layout_width="match_parent" android:layout_height="60dp" android:text="⌫" />
+        <Button android:id="@+id/btnNegate" android:layout_width="match_parent" android:layout_height="60dp" android:text="±" />
+        <Button android:id="@+id/btnPercent" android:layout_width="match_parent" android:layout_height="60dp" android:text="%" />
+        <Button android:id="@+id/btn7" android:layout_width="match_parent" android:layout_height="60dp" android:text="7" />
+        <Button android:id="@+id/btn8" android:layout_width="match_parent" android:layout_height="60dp" android:text="8" />
+        <Button android:id="@+id/btn9" android:layout_width="match_parent" android:layout_height="60dp" android:text="9" />
+        <Button android:id="@+id/btnDivide" android:layout_width="match_parent" android:layout_height="60dp" android:text="÷" />
+        <Button android:id="@+id/btn4" android:layout_width="match_parent" android:layout_height="60dp" android:text="4" />
+        <Button android:id="@+id/btn5" android:layout_width="match_parent" android:layout_height="60dp" android:text="5" />
+        <Button android:id="@+id/btn6" android:layout_width="match_parent" android:layout_height="60dp" android:text="6" />
+        <Button android:id="@+id/btnMultiply" android:layout_width="match_parent" android:layout_height="60dp" android:text="×" />
+        <Button android:id="@+id/btn1" android:layout_width="match_parent" android:layout_height="60dp" android:text="1" />
+        <Button android:id="@+id/btn2" android:layout_width="match_parent" android:layout_height="60dp" android:text="2" />
+        <Button android:id="@+id/btn3" android:layout_width="match_parent" android:layout_height="60dp" android:text="3" />
+        <Button android:id="@+id/btnSubtract" android:layout_width="match_parent" android:layout_height="60dp" android:text="−" />
+        <Button android:id="@+id/btnDecimal" android:layout_width="match_parent" android:layout_height="60dp" android:text="." />
+        <Button android:id="@+id/btn0" android:layout_width="match_parent" android:layout_height="60dp" android:text="0" />
+        <Button android:id="@+id/btnAdd" android:layout_width="match_parent" android:layout_height="60dp" android:text="+" />
+        <Button android:id="@+id/btnEquals" android:layout_width="match_parent" android:layout_height="60dp" android:text="=" />
+    </GridLayout>
+</LinearLayout>

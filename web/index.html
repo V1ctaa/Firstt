@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlobalCalc</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1 id="appTitle">GlobalCalc</h1>
+  <p id="subtitle">International Calculator</p>
+  <div class="controls">
+    <label for="langSelect">Language</label>
+    <select id="langSelect">
+      <option value="en">English</option>
+      <option value="es">Español</option>
+      <option value="fr">Français</option>
+      <option value="de">Deutsch</option>
+      <option value="hi">हिन्दी</option>
+      <option value="ar">العربية</option>
+    </select>
+    <label for="currencySelect">Currency</label>
+    <select id="currencySelect">
+      <option value="USD">$</option>
+      <option value="EUR">€</option>
+      <option value="GBP">£</option>
+      <option value="INR">₹</option>
+      <option value="JPY">¥</option>
+      <option value="BRL">R$</option>
+    </select>
+  </div>
+</header>
+<main>
+  <section class="display-panel">
+    <div id="displayCaption" class="caption"></div>
+    <div id="expression" class="expression"></div>
+    <div id="display" class="display"><span id="currencySymbol"></span><span id="displayValue">0</span></div>
+  </section>
+  <section class="keypad">
+    <button id="btnClear" class="btn util" data-action="clear">AC</button>
+    <button id="btnBackspace" class="btn util" data-action="backspace">⌫</button>
+    <button id="btnNegate" class="btn util" data-action="negate">±</button>
+    <button id="btnPercent" class="btn util" data-action="percent">%</button>
+    <button id="btn7" class="btn digit" data-action="digit" data-value="7">7</button>
+    <button id="btn8" class="btn digit" data-action="digit" data-value="8">8</button>
+    <button id="btn9" class="btn digit" data-action="digit" data-value="9">9</button>
+    <button id="btnDivide" class="btn op" data-action="op" data-op="÷">÷</button>
+    <button id="btn4" class="btn digit" data-action="digit" data-value="4">4</button>
+    <button id="btn5" class="btn digit" data-action="digit" data-value="5">5</button>
+    <button id="btn6" class="btn digit" data-action="digit" data-value="6">6</button>
+    <button id="btnMultiply" class="btn op" data-action="op" data-op="×">×</button>
+    <button id="btn1" class="btn digit" data-action="digit" data-value="1">1</button>
+    <button id="btn2" class="btn digit" data-action="digit" data-value="2">2</button>
+    <button id="btn3" class="btn digit" data-action="digit" data-value="3">3</button>
+    <button id="btnSubtract" class="btn op" data-action="op" data-op="-">−</button>
+    <button id="btnDecimal" class="btn digit" data-action="decimal">.</button>
+    <button id="btn0" class="btn digit" data-action="digit" data-value="0">0</button>
+    <button id="btnAdd" class="btn op" data-action="op" data-op="+">+</button>
+    <button id="btnEquals" class="btn op" data-action="equals">=</button>
+  </section>
+</main>
+<script src="js/i18n.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

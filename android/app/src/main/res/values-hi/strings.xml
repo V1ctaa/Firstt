@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">GlobalCalc</string>
+    <string name="display_caption">प्रदर्शन</string>
+    <string name="clear">AC</string>
+    <string name="backspace">रद्द करें</string>
+    <string name="negate">±</string>
+    <string name="percent">%</string>
+    <string name="divide">÷</string>
+    <string name="multiply">×</string>
+    <string name="subtract">−</string>
+    <string name="add">+</string>
+    <string name="equals">=</string>
+    <string name="decimal">.</string>
+    <string name="label_en">English</string>
+    <string name="label_es">Español</string>
+    <string name="label_fr">Français</string>
+    <string name="label_de">Deutsch</string>
+    <string name="label_hi">हिन्दी</string>
+    <string name="label_ar">العربية</string>
+    <string name="error_divide_by_zero">शून्य से भाग देना असंभव है</string>
+</resources>
