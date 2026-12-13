@@ -55,7 +55,7 @@ public class MainActivity extends Activity {
   }
 
   private static final String UPDATE_CHECK_URL =
-      "https://cdn.jsdelivr.net/gh/V1ctaa/Firstt@v1.0/updates.json";
+      "https://cdn.jsdelivr.net/gh/V1ctaa/Firstt@v1.0.1/updates.json";
 
   private void checkForUpdate() {
     new Thread(new Runnable() {

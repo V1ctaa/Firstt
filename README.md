@@ -115,9 +115,9 @@ Artifacts are also stored in the `dist/` folder of the repository.
 
 The repository is public, so the files are also served via the jsDelivr GitHub CDN:
 
-- Marketing site: https://cdn.jsdelivr.net/gh/V1ctaa/Firstt@v1.0/index.html
-- Web calculator: https://cdn.jsdelivr.net/gh/V1ctaa/Firstt@v1.0/web/index.html
-- Android APK: https://cdn.jsdelivr.net/gh/V1ctaa/Firstt@v1.0/dist/app-debug.apk
-- Linux binary: https://cdn.jsdelivr.net/gh/V1ctaa/Firstt@v1.0/dist/globalcalc
-- Windows .exe: https://cdn.jsdelivr.net/gh/V1ctaa/Firstt@v1.0/dist/globalcalc.exe
-- macOS binary: https://cdn.jsdelivr.net/gh/V1ctaa/Firstt@v1.0/dist/globalcalc-darwin
+- Marketing site: https://cdn.jsdelivr.net/gh/V1ctaa/Firstt@v1.0.1/index.html
+- Web calculator: https://cdn.jsdelivr.net/gh/V1ctaa/Firstt@v1.0.1/web/index.html
+- Android APK: https://cdn.jsdelivr.net/gh/V1ctaa/Firstt@v1.0.1/dist/app-debug.apk
+- Linux binary: https://cdn.jsdelivr.net/gh/V1ctaa/Firstt@v1.0.1/dist/globalcalc
+- Windows .exe: https://cdn.jsdelivr.net/gh/V1ctaa/Firstt@v1.0.1/dist/globalcalc.exe
+- macOS binary: https://cdn.jsdelivr.net/gh/V1ctaa/Firstt@v1.0.1/dist/globalcalc-darwin
